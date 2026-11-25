@@ -635,11 +635,11 @@ def narrate_start(log_path: str, offset: int, args: list, done: threading.Event,
             cut = chunk.rfind(b"\n") + 1
             pos += cut
             for line in chunk[:cut].decode("utf-8", "replace").splitlines():
-                if "expert arena:" in line:
-                    if "using 4 KB pages" in line or "large pages refused" in line:
+                if "expert arena:" in line or "host expert arena" in line:
+                    if "using 4 KB pages" in line or "large pages refused" in line or "pinning failed" in line or "not pinned" in line:
                         say("page_mode", "  [!] 内存页面: 4KB 普通页面 (内存碎片导致 2MB 大页未锁定，速度会慢 10-20%)\n"
                                          "         提示: 重启电脑后第一时间启动 Strata 即可重新锁定满血大页。")
-                    elif "large pages (" in line or ("large pages" in line and "refused" not in line):
+                    elif "large pages (" in line or " pinned" in line or ("large pages" in line and "refused" not in line):
                         say("page_mode", "  [+] 内存大页: 成功锁定 2MB Large Pages (满血模式，TLB 零开销)")
                 if "PLE on" in line or "expert arena:" in line or "experts via mmap" in line:   # #505: mapped
                     say("arena", f"[strata] {loading}\n"
